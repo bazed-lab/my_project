@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список книг</title>
+</head>
+<body>
+    <h1>Книги из бэкенда</h1>
+    <div id="books-container">Загрузка...</div>
+
+    <script>
+        // Функция для загрузки книг с сервера
+        async function loadBooks() {
+            try {
+                // Отправляем GET-запрос к нашему API
+                const response = await fetch('http://127.0.0.1:8000/books');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const books = await response.json();
+
+                // Находим контейнер, куда будем выводить книги
+                const container = document.getElementById('books-container');
+                // Очищаем сообщение о загрузке
+                container.innerHTML = '';
+
+                // Если книг нет, показываем сообщение
+                if (books.length === 0) {
+                    container.textContent = 'Список книг пуст.';
+                    return;
+                }
+
+                // Создаём ненумерованный список
+                const ul = document.createElement('ul');
+
+                // Добавляем каждую книгу как элемент списка
+                books.forEach(book => {
+                    const li = document.createElement('li');
+                    li.textContent = `${book.title} – ${book.author}`;
+                    ul.appendChild(li);
+                });
+
+                container.appendChild(ul);
+            } catch (error) {
+                console.error('Ошибка при загрузке книг:', error);
+                document.getElementById('books-container').textContent = 'Не удалось загрузить книги. Проверьте, запущен ли сервер.';
+            }
+        }
+
+        // Вызываем функцию после полной загрузки страницы
+        window.addEventListener('load', loadBooks);
+    </script>
+</body>
+</html>

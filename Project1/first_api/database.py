@@ -8,7 +8,7 @@ from sqlalchemy.orm import sessionmaker
 from urllib.parse import quote_plus
 
 DB_USER = "postgres"
-DB_PASSWORD = quote_plus("secret")
+DB_PASSWORD = quote_plus("ksen554565!")
 DB_HOST = "localhost"
 DB_PORT = "5432"
 DB_NAME = "fastapi_bd"
