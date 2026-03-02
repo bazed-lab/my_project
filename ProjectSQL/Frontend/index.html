@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Blog Frontend</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📝 Блог – управление пользователями и постами</h1>
+
+        <!-- Секция пользователей -->
+        <section class="users-section">
+            <h2>Пользователи</h2>
+            <form id="create-user-form">
+                <input type="text" id="user-name" placeholder="Имя" required>
+                <input type="email" id="user-email" placeholder="Email" required>
+                <input type="tel" id="user-phone" placeholder="Телефон" required>
+                <button type="submit">➕ Создать пользователя</button>
+            </form>
+            <div id="users-list" class="list"></div>
+        </section>
+
+        <!-- Информация о выбранном пользователе -->
+        <section class="selected-user-section">
+            <h2>Выбранный пользователь</h2>
+            <div id="selected-user-info">Пользователь не выбран</div>
+        </section>
+
+        <!-- Секция постов (для выбранного пользователя) -->
+        <section class="posts-section">
+            <h2>Посты пользователя</h2>
+            <form id="create-post-form" style="display: none;">
+                <input type="text" id="post-title" placeholder="Заголовок" required>
+                <textarea id="post-content" placeholder="Содержание" required></textarea>
+                <input type="hidden" id="post-user-id">
+                <button type="submit">📌 Создать пост</button>
+            </form>
+            <div id="posts-list" class="list"></div>
+        </section>
+
+        <!-- Просмотр отдельного поста -->
+        <section class="view-post-section">
+            <h2>Просмотр поста по ID</h2>
+            <form id="view-post-form">
+                <input type="text" id="post-id-input" placeholder="Введите ID поста" required>
+                <button type="submit">🔍 Найти пост</button>
+            </form>
+            <div id="post-detail" class="detail"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
